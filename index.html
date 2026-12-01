@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tissue Tactics</title>
+<style>
+  body { margin:0; background:#2a2118; color:#3b2a1a; font-family:Georgia,"DejaVu Serif",serif; }
+  main { max-width:980px; margin:0 auto; padding:16px; }
+  .panel { background:#ead9b0; border:3px solid #3b2a1a; padding:14px 18px; margin-bottom:14px; }
+  h1 { margin:0 0 6px; font-size:30px; } h2 { margin:8px 0 4px; font-size:20px; }
+  p { line-height:1.45; font-size:15px; margin:6px 0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:14px; }
+  .card { display:block; background:#ead9b0; border:3px solid #3b2a1a; padding:10px; color:inherit; text-decoration:none; }
+  .card:hover { background:#f3e6c4; }
+  .card img { width:100%; display:block; border:2px solid #3b2a1a; }
+  .play { display:inline-block; margin-top:4px; padding:8px 14px; background:#c9a45c; border:2px solid #3b2a1a; border-radius:4px; font-weight:bold; }
+  .small { font-size:13px; }
+  a { color:#1d4a7a; }
+</style>
+</head>
+<body><main>
+<div class="panel">
+  <h1>Tissue Tactics</h1>
+  <p>A turn-based fantasy battle game played on real colorectal cancer tissue. Each map is one tissue spot imaged with CODEX
+  multiplex imaging. Every creature stands on a real cell of its type: tumour cells become Blight Spawn, neutrophils become Berserkers,
+  and your party of immune heroes fights its way to the Blight Mother on the densest tumour tile.</p>
+  <p class="small">Plays in the browser on a computer or phone (phones: landscape gives a bigger board). Choose a realm:</p>
+</div>
+<div class="cards">
+  <a class="card" href="reg008_A.html">
+    <img src="map_reg008_A.jpg" alt="Fantasy map of tissue spot reg008_A">
+    <h2>The Realm of reg008 A</h2>
+    <p>Patient 4, diffuse inflammatory infiltration (DII) group · 1,418 cells<br><i>Horde Camp, Devourer Fen, Ruins of Dirt, Heart of the Blight</i></p>
+    <span class="play">Play ⚔️</span>
+  </a>
+  <a class="card" href="reg033_B.html">
+    <img src="map_reg033_B.jpg" alt="Fantasy map of tissue spot reg033_B">
+    <h2>The Realm of reg033 B</h2>
+    <p>Patient 17, Crohn's-like reaction (CLR) group · 3,467 cells<br><i>Horde Camp, Devourer Fen, Peacekeeper Outpost, Heart of the Blight</i></p>
+    <span class="play">Play ⚔️</span>
+  </a>
+</div>
+<div class="panel small">
+  <p><b>Where the cells come from.</b> Both realms are tissue microarray spots from the public colorectal cancer CODEX dataset of
+  Schürch CM <i>et al.</i> (2020) "Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front",
+  <i>Cell</i> 182: 1341–1359, <a href="https://doi.org/10.1016/j.cell.2020.07.005">doi:10.1016/j.cell.2020.07.005</a>.
+  Cell types, cell positions and neighbourhoods are the labels published with the dataset (not re-analysed here); the arena floors are the
+  real DRAQ5 nuclear stain. In the game, "Where these cells come from" gives the spot, patient and the position of each arena in µm.</p>
+  <p>Game by Michael McKay (WEHI). Spatial proteomics pipelines: <a href="https://github.com/WEHI-SODA-Hub">github.com/WEHI-SODA-Hub</a>.</p>
+</div>
+</main></body>
+</html>
