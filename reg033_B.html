@@ -333,6 +333,19 @@ function kill(u, src) {
 }
 
 // ====================================================================== battle setup and turns
+// party start tiles one square in from the map edge, so a hero in a corner is never boxed in by the others on turn 1
+function partyStart(a) {
+  const edge = ([x, y]) => x === 0 || y === 0 || x === a.cols - 1 || y === a.rows - 1;
+  if (!a.start.some(edge)) return a.start;
+  const taken = new Set([...a.enemies, ...a.guests].map(u => u.x + "," + u.y));
+  const free = [];
+  for (let y = 1; y < a.rows - 1; y++) for (let x = 1; x < a.cols - 1; x++)
+    if ([0, 3, 4].includes(a.terrain[y][x]) && !taken.has(x + "," + y)) free.push([x, y]);
+  if (free.length < 4) return a.start;
+  const d = (p, q) => Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]));
+  const anchor = free.reduce((b, t) => d(t, a.start[0]) < d(b, a.start[0]) ? t : b);
+  return free.slice().sort((p, q) => d(p, anchor) - d(q, anchor) || (a.terrain[p[1]][p[0]] - a.terrain[q[1]][q[0]])).slice(0, 4);
+}
 function startBattle(a) {
   B = { arena:a, units:[], order:[], turn:-1, round:1, over:false, nextId:1, active:null };
   const add = (side, key, base, pos, extra = {}) => {
@@ -340,9 +353,9 @@ function startBattle(a) {
                 x:pos[0], y:pos[1], eff:{}, cd:{}, uses:{}, action:true, bonus:true, moveLeft:base.speed, base, ...extra };
     B.units.push(u); return u;
   };
-  const keys = Object.keys(HEROES);
+  const keys = Object.keys(HEROES), starts = partyStart(a);
   keys.forEach((k, i) => {
-    const h = HEROES[k], st = a.start[i] || a.start[0];
+    const h = HEROES[k], st = starts[i] || starts[0];
     const u = add("hero", k, h, st, { sub:h.sub, init:h.init });
     u.maxHp = u.hp = heroMax(k); u.speed = h.speed + (has("gradient") ? 1 : 0); if (k === "warden" && has("membrane")) u.ac += 1;
     for (const id of h.abilities) { const ab = AB[id]; if (ab.uses) u.uses[id] = typeof ab.uses === "function" ? ab.uses() : ab.uses; }
